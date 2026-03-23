@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0a0a0f;
+  --color-surface: #1a1a2e;
+  --color-surface2: #2a2a4e;
+  --color-surface3: #3a3a6e;
+  --color-purple: #7c3aed;
+  --color-purple-light: #a78bfa;
+  --color-purple-dark: #5b21b6;
+  --color-pink: #ec4899;
+  --color-pink-light: #f9a8d4;
+  --color-green: #00ff88;
+  --color-green-dark: #00cc6a;
+  --color-gold: #ffd700;
+  --color-gold-dark: #b8860b;
+  --color-blue: #00bfff;
+  --color-orange: #ff6600;
+  --color-white: #f8fafc;
+  --color-muted: rgba(255, 255, 255, 0.55);
+  --color-border: rgba(255, 255, 255, 0.09);
+
+  --shadow-glow-purple: 0 0 24px rgba(124, 58, 237, 0.45);
+  --shadow-glow-pink: 0 0 20px rgba(236, 72, 153, 0.4);
+  --shadow-glow-green: 0 0 20px rgba(0, 255, 136, 0.4);
+  --shadow-glow-gold: 0 0 20px rgba(255, 215, 0, 0.4);
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-white font-sans overflow-x-hidden min-h-screen relative;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  body::before {
+    content: "";
+    @apply fixed inset-0 pointer-events-none z-0;
+    background: radial-gradient(circle at 20% 30%, rgba(124, 58, 237, 0.04) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(236, 72, 153, 0.04) 0%, transparent 50%);
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-br from-purple to-pink text-white font-bold h-14 rounded-xl shadow-glow-purple active:scale-95 transition-all flex items-center justify-center gap-2;
+  }
+
+  .btn-gold {
+    @apply bg-gradient-to-br from-gold to-gold-dark text-black font-bold h-14 rounded-xl shadow-glow-gold active:scale-95 transition-all flex items-center justify-center gap-2;
+  }
+
+  .btn-green {
+    @apply bg-gradient-to-br from-green to-green-dark text-black font-bold h-14 rounded-xl shadow-glow-green active:scale-95 transition-all flex items-center justify-center gap-2;
+  }
+
+  .btn-outline {
+    @apply border-[1.5px] border-purple text-purple font-bold h-14 rounded-xl active:scale-95 transition-all flex items-center justify-center gap-2;
+  }
+
+  .btn-sm {
+    @apply h-9 px-4 text-xs;
+  }
+
+  .input-field {
+    @apply w-full bg-surface2 border-[1.5px] border-border rounded-xl p-3.5 text-white text-base focus:border-purple focus:ring-0 outline-none transition-all placeholder:text-muted;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-purple to-pink bg-clip-text text-transparent;
+  }
+
+  .nav-tab {
+    @apply flex flex-col items-center justify-center gap-1 text-muted transition-all relative;
+  }
+
+  .nav-tab.active {
+    @apply text-purple;
+  }
+
+  .nav-tab.active::after {
+    content: "";
+    @apply absolute -top-2 left-0 right-0 h-0.5 bg-purple;
+  }
+}
+
+.screen {
+  @apply fixed inset-0 pt-16 pb-32 px-4 overflow-y-auto transition-all duration-300;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.screen-hidden {
+  @apply translate-x-full opacity-0 pointer-events-none;
+}
+
+.screen-active {
+  @apply translate-x-0 opacity-100;
+}
+
+.ad-banner {
+  @apply h-[60px] bg-surface2 border-t border-border flex items-center justify-center text-[11px] text-muted uppercase tracking-widest;
+}
+
+.platform-pill {
+  @apply bg-surface2 border border-border rounded-full px-3.5 py-2 text-xs text-white whitespace-nowrap transition-all;
+}
+
+.platform-pill.active {
+  @apply shadow-glow-purple border-purple;
+}
+
+.result-card {
+  @apply bg-surface border-l-3 border-purple rounded-xl p-4 mb-3;
+}
+
+.premium-locked {
+  @apply relative overflow-hidden;
+}
+
+.premium-locked::after {
+  content: "⭐ PREMIUM";
+  @apply absolute inset-0 bg-black/40 backdrop-blur-[2px] flex items-center justify-center text-gold font-bold text-xs;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.toast {
+  animation: slideUp 0.3s ease-out;
+}
+
